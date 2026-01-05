@@ -119,60 +119,68 @@ body {
     display: none !important;
   }
 
-  /* Page setup */
+  /* Page setup - A4 landscape for better fit */
   @page {
-    size: A4;
-    margin: 1.5cm;
+    size: A4 landscape;
+    margin: 1cm;
   }
 
   body {
     background: white !important;
     color: black !important;
-    font-size: 11pt;
-    line-height: 1.4;
+    font-size: 9pt;
+    line-height: 1.2;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  /* Container */
+  /* Container - full A4 width */
   main {
     max-width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
   }
 
-  /* Sections */
+  /* CV container */
+  .max-w-4xl {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Sections - compact for one page */
   section {
     page-break-inside: avoid;
-    margin-bottom: 1.5rem !important;
-    padding: 0 !important;
+    margin-bottom: 0.5rem !important;
+    padding: 0.25rem 0 !important;
     border: none !important;
   }
 
-  /* Typography */
+  /* Typography - smaller for compact */
   h1 {
-    font-size: 24pt;
-    margin-bottom: 0.5rem;
+    font-size: 18pt;
+    margin-bottom: 0.25rem;
     color: #1a1a1a !important;
   }
 
   h2 {
-    font-size: 16pt;
-    margin-bottom: 0.75rem;
-    margin-top: 1.5rem;
+    font-size: 12pt;
+    margin-bottom: 0.5rem;
+    margin-top: 0.75rem;
     color: #1a1a1a !important;
     page-break-after: avoid;
   }
 
   h3 {
-    font-size: 13pt;
-    margin-bottom: 0.5rem;
+    font-size: 10pt;
+    margin-bottom: 0.25rem;
     color: #333 !important;
   }
 
   p, li {
     color: #333 !important;
-    font-size: 10pt;
+    font-size: 8pt;
+    margin-bottom: 0.1rem !important;
   }
 
   /* Links */
@@ -181,90 +189,132 @@ body {
     text-decoration: underline;
   }
 
-  /* Cards and containers */
+  /* Cards and containers - no padding, flat */
   .bg-white,
   .dark\\:bg-gray-800,
   [class*="bg-"] {
     background: white !important;
     box-shadow: none !important;
-    border: 1px solid #e5e7eb !important;
+    border: none !important;
+    padding: 0 !important;
   }
 
-  /* Avatar placeholder */
+  /* Avatar - smaller */
   .w-32.h-32 {
-    width: 80px !important;
-    height: 80px !important;
+    width: 48px !important;
+    height: 48px !important;
     background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
     color: white !important;
+    font-size: 18pt !important;
   }
 
-  /* Timeline */
+  /* Profile section layout */
+  .flex.md\\:flex-row {
+    flex-direction: row !important;
+    gap: 0.75rem !important;
+  }
+
+  .flex-1 {
+    flex: 1 !important;
+  }
+
+  /* Timeline - minimal */
   .border-l-2 {
-    border-left-width: 2px !important;
-    border-left-color: #3b82f6 !important;
+    border-left-width: 1px !important;
+    border-left-color: #d1d5db !important;
   }
 
   .border-blue-500,
   .border-l-blue-500 {
-    border-color: #3b82f6 !important;
+    border-color: #d1d5db !important;
   }
 
-  /* Tags/skills */
+  .pl-8 {
+    padding-left: 0.75rem !important;
+  }
+
+  /* Dots */
+  .absolute {
+    display: none !important;
+  }
+
+  /* Experience cards - flat */
+  .p-6 {
+    padding: 0.25rem 0 !important;
+  }
+
+  .shadow-sm,
+  .shadow-lg {
+    box-shadow: none !important;
+  }
+
+  /* Tags/skills - smaller */
+  [class*="px-"],
+  [class*="py-"] {
+    padding: 2px 6px !important;
+  }
+
   [class*="bg-blue-"],
   [class*="bg-green-"],
-  [class*="bg-yellow-"],
-  [class*="bg-gray-"] {
+  [class*="bg-yellow-"] {
     background: #f3f4f6 !important;
     color: #1f2937 !important;
     border: 1px solid #d1d5db !important;
+    font-size: 7pt !important;
   }
 
-  /* Remove rounded corners for print */
-  [class*="rounded"] {
-    border-radius: 4px !important;
+  .rounded-lg,
+  .rounded-md,
+  .rounded-full {
+    border-radius: 2px !important;
   }
 
-  /* Ensure colors print correctly */
+  /* Text colors - ensure readable */
+  .text-gray-600,
+  .text-gray-700,
+  .dark\\:text-gray-300,
+  .dark\\:text-gray-400 {
+    color: #374151 !important;
+  }
+
   .text-blue-600,
   .text-blue-600\\:dark\\:text-blue-400 {
     color: #2563eb !important;
   }
 
-  /* Experience items */
-  .relative {
-    padding-left: 0 !important;
-  }
-
-  .absolute {
-    display: none !important;
-  }
-
   /* Lists */
   ul {
     list-style: disc;
-    padding-left: 1.5rem;
+    padding-left: 1rem;
+    margin: 0 !important;
   }
 
   li {
-    margin-bottom: 0.25rem;
+    margin-bottom: 0 !important;
   }
 
-  /* Grid layouts become single column */
+  /* Grid - single column compact */
   .grid,
   [class*="grid-cols"] {
     display: block !important;
   }
 
   [class*="grid-cols"] > * {
-    margin-bottom: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  /* Flex containers */
+  .flex {
+    gap: 0.25rem !important;
+  }
+
+  /* Contact info */
+  .text-sm {
+    font-size: 8pt !important;
   }
 
   /* Footer */
   footer {
-    margin-top: 2rem;
-    padding-top: 1rem;
-    border-top: 1px solid #e5e7eb;
-    font-size: 9pt;
-    color: #6b7280 !important;
+    display: none !important;
   }
 }

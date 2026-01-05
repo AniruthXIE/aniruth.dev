@@ -102,11 +102,7 @@ export function ThemeProvider({ children, initialTheme }: ThemeProviderProps) {
     availableThemes: THEMES,
   };
 
-  // Avoid flash of wrong theme
-  if (!mounted) {
-    return <>{children}</>;
-  }
-
+  // Always provide context, just don't apply theme until mounted
   return (
     <ThemeContext.Provider value={value}>
       {children}

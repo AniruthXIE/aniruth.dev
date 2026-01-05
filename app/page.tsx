@@ -11,11 +11,14 @@ export default function Home() {
       <Navigation />
       <PDFExport />
 
-      <div className="max-w-4xl mx-auto">
-        <ProfileSection />
-        <ExperienceSection />
-        <EducationSection />
-        <SkillsSection />
+      {/* CV Container - optimized for print to fit on one page */}
+      <div className="max-w-4xl mx-auto print:max-w-[210mm] print:mx-0 print:p-0">
+        <div className="print:space-y-0">
+          <ProfileSection />
+          <ExperienceSection />
+          <EducationSection />
+          <SkillsSection />
+        </div>
 
         {/* Footer */}
         <footer className="py-8 text-center text-sm text-gray-500 dark:text-gray-400 print:hidden">
