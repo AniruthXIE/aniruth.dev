@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+/* Base Theme - Minimal (Default) */
+:root,
+[data-theme="minimal"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-card: #ffffff;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --border: #e5e7eb;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --radius: 0.5rem;
+  --font-sans: system-ui, -apple-system, sans-serif;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #1a1a1a;
+  --bg-card: #1f1f1f;
+  --text-primary: #ededed;
+  --text-secondary: #a1a1aa;
+  --accent: #60a5fa;
+  --accent-hover: #3b82f6;
+  --border: #27272a;
+  --shadow: rgba(0, 0, 0, 0.4);
+  --radius: 0.75rem;
+  --font-sans: system-ui, -apple-system, sans-serif;
+}
+
+/* Creative Theme */
+[data-theme="creative"] {
+  --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --bg-secondary: rgba(255, 255, 255, 0.1);
+  --bg-card: rgba(255, 255, 255, 0.95);
+  --text-primary: #1a1a2e;
+  --text-secondary: #4a5568;
+  --accent: #764ba2;
+  --accent-hover: #667eea;
+  --border: rgba(255, 255, 255, 0.2);
+  --shadow: rgba(102, 126, 234, 0.3);
+  --radius: 1.5rem;
+  --font-sans: 'Poppins', system-ui, sans-serif;
+}
+
+/* Professional Theme */
+[data-theme="professional"] {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --accent: #0f766e;
+  --accent-hover: #0d9488;
+  --border: #cbd5e1;
+  --shadow: rgba(15, 118, 110, 0.1);
+  --radius: 0.25rem;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Handle gradient background for creative theme */
+[data-theme="creative"] body {
+  background-attachment: fixed;
+}
+
+/* Utility classes using theme variables */
+.bg-primary { background: var(--bg-primary); }
+.bg-secondary { background: var(--bg-secondary); }
+.bg-card { background: var(--bg-card); }
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-accent { color: var(--accent); }
+.bg-accent { background: var(--accent); }
+.border-themed { border-color: var(--border); }
+.shadow-themed { box-shadow: 0 4px 12px var(--shadow); }
+.rounded-themed { border-radius: var(--radius); }
+
+/* Animations for creative theme */
+[data-theme="creative"] .animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Smooth transitions for theme switching */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================
+   PRINT STYLES FOR PDF EXPORT
+   ============================================ */
+@media print {
+  /* Reset for print */
+  * {
+    transition: none !important;
+  }
+
+  /* Hide elements that shouldn't be in print */
+  .print-hidden,
+  nav,
+  .fixed,
+  [data-radix-scroll-area-viewport],
+  button:not(.print-show) {
+    display: none !important;
+  }
+
+  /* Page setup */
+  @page {
+    size: A4;
+    margin: 1.5cm;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt;
+    line-height: 1.4;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Container */
+  main {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Sections */
+  section {
+    page-break-inside: avoid;
+    margin-bottom: 1.5rem !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  /* Typography */
+  h1 {
+    font-size: 24pt;
+    margin-bottom: 0.5rem;
+    color: #1a1a1a !important;
+  }
+
+  h2 {
+    font-size: 16pt;
+    margin-bottom: 0.75rem;
+    margin-top: 1.5rem;
+    color: #1a1a1a !important;
+    page-break-after: avoid;
+  }
+
+  h3 {
+    font-size: 13pt;
+    margin-bottom: 0.5rem;
+    color: #333 !important;
+  }
+
+  p, li {
+    color: #333 !important;
+    font-size: 10pt;
+  }
+
+  /* Links */
+  a {
+    color: #2563eb !important;
+    text-decoration: underline;
+  }
+
+  /* Cards and containers */
+  .bg-white,
+  .dark\\:bg-gray-800,
+  [class*="bg-"] {
+    background: white !important;
+    box-shadow: none !important;
+    border: 1px solid #e5e7eb !important;
+  }
+
+  /* Avatar placeholder */
+  .w-32.h-32 {
+    width: 80px !important;
+    height: 80px !important;
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+    color: white !important;
+  }
+
+  /* Timeline */
+  .border-l-2 {
+    border-left-width: 2px !important;
+    border-left-color: #3b82f6 !important;
+  }
+
+  .border-blue-500,
+  .border-l-blue-500 {
+    border-color: #3b82f6 !important;
+  }
+
+  /* Tags/skills */
+  [class*="bg-blue-"],
+  [class*="bg-green-"],
+  [class*="bg-yellow-"],
+  [class*="bg-gray-"] {
+    background: #f3f4f6 !important;
+    color: #1f2937 !important;
+    border: 1px solid #d1d5db !important;
+  }
+
+  /* Remove rounded corners for print */
+  [class*="rounded"] {
+    border-radius: 4px !important;
+  }
+
+  /* Ensure colors print correctly */
+  .text-blue-600,
+  .text-blue-600\\:dark\\:text-blue-400 {
+    color: #2563eb !important;
+  }
+
+  /* Experience items */
+  .relative {
+    padding-left: 0 !important;
+  }
+
+  .absolute {
+    display: none !important;
+  }
+
+  /* Lists */
+  ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+  }
+
+  li {
+    margin-bottom: 0.25rem;
+  }
+
+  /* Grid layouts become single column */
+  .grid,
+  [class*="grid-cols"] {
+    display: block !important;
+  }
+
+  [class*="grid-cols"] > * {
+    margin-bottom: 1rem;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+    font-size: 9pt;
+    color: #6b7280 !important;
+  }
+}
